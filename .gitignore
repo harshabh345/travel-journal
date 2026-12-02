@@ -1,0 +1,13 @@
+# Dependencies and generated output
+**/node_modules/
+**/build/
+**/dist/
+.tmp-frontend-image/
+
+# Local environment and deployment secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/k8s/secrets.yaml
+/microservices/raw_config.yaml
+

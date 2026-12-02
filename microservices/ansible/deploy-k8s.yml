@@ -1,0 +1,28 @@
+---
+- name: Deploy Microservices to Minikube
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Apply secrets
+      command: kubectl.exe apply -f ../k8s/secrets.yaml
+
+    - name: Apply all microservice deployments and services
+      command: kubectl.exe apply -f {{ item }}
+      loop:
+        - ../k8s/auth.yaml
+        - ../k8s/user.yaml
+        - ../k8s/journal.yaml
+        - ../k8s/media.yaml
+        - ../k8s/ai.yaml
+        - ../k8s/mongodb.yaml
+        - ../k8s/prometheus.yaml
+        - ../k8s/grafana.yaml
+
+    - name: Verify all pods are running
+      command: kubectl.exe get pods
+      register: pod_status
+      changed_when: false
+
+    - name: Display pod status
+      debug:
+        msg: "{{ pod_status.stdout_lines }}"

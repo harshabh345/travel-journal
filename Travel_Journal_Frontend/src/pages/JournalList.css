@@ -1,0 +1,111 @@
+.journal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  padding: 32px 0 32px 0;
+  background: #f4f6fb;
+}
+
+.journal-card {
+  background: linear-gradient(135deg, #fff 85%, #e6eaff 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px 0 rgba(31, 33, 72, 0.09), 0 1.5px 4px 0 rgba(60,60,60,0.05);
+  width: 320px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 22px 24px 20px 24px;
+  box-sizing: border-box;
+  margin: 0;
+  transition: transform 0.14s cubic-bezier(.17,.67,.83,.67), box-shadow 0.20s;
+  border: 1px solid #ecefff;
+}
+
+.journal-card:hover {
+  transform: translateY(-7px) scale(1.013);
+  box-shadow: 0 12px 30px 0 rgba(31, 33, 72, 0.17), 0 1.5px 4px 0 rgba(60,60,60,0.06);
+  border-color: #dadada;
+}
+
+.journal-card h2 {
+  font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+  font-size: 1.32em;
+  font-weight: 700;
+  margin-top: 0;
+  color: #21254d;
+  letter-spacing: 0.01em;
+}
+
+.journal-card p,
+.journal-card ul {
+  font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+  font-size: 1em;
+  color: #444c67;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.journal-card strong {
+  color: #4f55cc;
+}
+
+.journal-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin: 10px 0 0 0;
+  background: #dde2ea;
+  box-shadow: 0 1.5px 10px 0 rgba(110,120,150,0.11);
+  display: block;
+}
+
+.hidden-gem-badge {
+  margin-top: 10px;
+  padding: 5.5px 16px;
+  background: linear-gradient(90deg, #ffd700, #ffecb3);
+  color: #684c02;
+  font-weight: 600;
+  font-size: 0.96em;
+  letter-spacing: 0.03em;
+  border-radius: 19px;
+  box-shadow: 0px 2px 6px #ffed9350;
+  align-self: flex-start;
+  user-select: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .journal-list {
+    gap: 18px;
+    padding: 14px 0;
+  }
+  .journal-card {
+    width: 90vw;
+    min-width: 0;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 230px;
+    padding: 15px 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .journal-list {
+    flex-direction: column;
+    gap: 12px;
+    padding: 6px 0;
+    align-items: center;
+  }
+  .journal-card {
+    width: 97vw;
+    max-width: 99vw;
+    min-width: 0;
+    padding: 12px 7px;
+    min-height: 160px;
+  }
+}

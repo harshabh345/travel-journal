@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: containerization-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: containerization-backend
+  template:
+    metadata:
+      labels:
+        app: containerization-backend
+    spec:
+      containers:
+      - name: backend
+        image: containerization-backend:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
+        env:
+        - name: MONGO_URI
+          value: "mongodb://admin:password@mongodb-service:27017/travelDB?authSource=admin"
+        - name: JWT_SECRET
+          value: "your_secure_jwt_secret_key_change_in_production"
+        - name: PORT
+          value: "5000"
+        - name: GEMINI_API_URL
+          value: "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent"
+        - name: GEMINI_API_KEY
+          value: "your_gemini_api_key_from_google_ai_studio"
